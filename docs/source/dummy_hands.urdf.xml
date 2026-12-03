@@ -1,0 +1,57 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="dummy_hands">
+  <link name="L_dummy_hand_link">
+    <inertial>
+      <origin rpy="0 0 0" xyz="0.002699 -0.005838 0.056368" />
+      <mass value="0.067" />
+      <inertia ixx="1.262975E-04" ixy="3.026201E-06" ixz="4.053253E-07" iyy="1.076168E-04" iyz="3.369325E-06" izz="4.599775E-05" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://walker_c1_description/meshes/dummy_hand/L_dummy_hand_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.2 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://walker_c1_description/meshes/dummy_hand/L_dummy_hand_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="L_dummy_hand_mount_joint" type="fixed">
+    <origin rpy="3.141592653589793 0 -1.570796326794897" xyz="0 0 -0.0485" />
+    <parent link="L_wrist_roll_link" />
+    <child link="L_dummy_hand_link" />
+  </joint>
+  <link name="R_dummy_hand_link">
+    <inertial>
+      <origin rpy="0 0 0" xyz="0.002699 0.005838 0.056368" />
+      <mass value="0.067" />
+      <inertia ixx="1.262975E-04" ixy="-3.026201E-06" ixz="4.053253E-07" iyy="1.076168E-04" iyz="-3.369325E-06" izz="4.599775E-05" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://walker_c1_description/meshes/dummy_hand/R_dummy_hand_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.2 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://walker_c1_description/meshes/dummy_hand/R_dummy_hand_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="R_dummy_hand_mount_joint" type="fixed">
+    <origin rpy="3.141592653589793 0 1.570796326794897" xyz="0 0 -0.0485" />
+    <parent link="R_wrist_roll_link" />
+    <child link="R_dummy_hand_link" />
+  </joint>
+</robot>

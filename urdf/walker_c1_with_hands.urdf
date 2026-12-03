@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <robot name="walker_c1_description_with_hands">
   <mujoco>
-    <compiler autolimits="true" balanceinertia="false" boundmass="0.0001" convexhull="false" discardvisual="false" inertiafromgeom="false" meshdir="../../meshes/walker_astron_v1" usethread="true" />
+    <compiler autolimits="true" balanceinertia="false" boundmass="0" convexhull="false" discardvisual="false" inertiafromgeom="false" usethread="true" fusestatic="false" />
   </mujoco>
   <link name="base_link">
     <inertial>
