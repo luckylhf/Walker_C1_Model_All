@@ -1,0 +1,1039 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="dh116s_wrist_assembly">
+  <link name="L_wrist_adapter_link">
+    <inertial>
+      <origin xyz="0 0.000277027 0" rpy="0 0 0" />
+      <mass value="0.011522" />
+      <inertia ixx="2.162e-6" ixy="0" ixz="0" iyy="5.835e-6" iyz="0" izz="4.122e-6" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/wrist_adapter/adapter.stl" />
+      </geometry>
+      <material name="L_adapter_metal">
+        <color rgba="0.55 0.6 0.65 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/wrist_adapter/adapter.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="L_wrist_adapter_joint" type="fixed">
+    <origin xyz="0 0 -0.0475" rpy="-1.5707963267948966 0 0" />
+    <parent link="L_wrist_roll_link" />
+    <child link="L_wrist_adapter_link" />
+  </joint>
+  <joint name="L_hand_mount_joint" type="fixed">
+    <origin xyz="0 0.0025 0" rpy="-1.5707963267948966 0 0" />
+    <parent link="L_wrist_adapter_link" />
+    <child link="L_hand_base_link" />
+  </joint>
+  <link name="L_hand_base_link">
+    <inertial>
+      <origin xyz="0.00074258 -0.0074101 0.047286" rpy="0 0 0" />
+      <mass value="0.10796" />
+      <inertia ixx="4.6383E-05" ixy="-3.2407E-08" ixz="1.9335E-07" iyy="6.715E-05" iyz="1.5535E-06" izz="3.0034E-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/dh116s_left/base_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/dh116s_left/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="L_hand_finger11_link">
+    <inertial>
+      <origin xyz="0.0084275 0.0014873 0.00095853" rpy="0 0 0" />
+      <mass value="0.0027298" />
+      <inertia ixx="3.5725E-07" ixy="-7.4158E-09" ixz="-3.5014E-08" iyy="3.2865E-07" iyz="-1.169E-08" izz="1.0938E-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/dh116s_left/finger11_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/dh116s_left/finger11_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="L_hand_finger11" type="revolute">
+    <origin xyz="0.019352 0.0078052 0.03432" rpy="0 5.6618E-05 0" />
+    <parent link="L_hand_base_link" />
+    <child link="L_hand_finger11_link" />
+    <axis xyz="0 0 1" />
+    <limit lower="0" upper="1.75" effort="0" velocity="0" />
+  </joint>
+  <link name="L_hand_finger12_link">
+    <inertial>
+      <origin xyz="-0.021058 0.028795 -0.019946" rpy="0 0 0" />
+      <mass value="0.15692" />
+      <inertia ixx="0.00030961" ixy="5.4172E-05" ixz="5.3321E-06" iyy="0.00013891" iyz="-3.9727E-05" izz="0.00022363" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/dh116s_left/finger12_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/dh116s_left/finger12_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="L_hand_finger12" type="revolute">
+    <origin xyz="0.015 0.0024172 0.0067143" rpy="1.1789 0.2618 1.5708" />
+    <parent link="L_hand_finger11_link" />
+    <child link="L_hand_finger12_link" />
+    <axis xyz="-1 0 0" />
+    <limit lower="0" upper="1.40" effort="0" velocity="0" />
+  </joint>
+  <link name="L_hand_finger13_link">
+    <inertial>
+      <origin xyz="2.0798E-05 -0.0010263 0.0087715" rpy="0 0 0" />
+      <mass value="0.0051235" />
+      <inertia ixx="2.4095E-07" ixy="-4.7789E-10" ixz="-9.7647E-10" iyy="3.0808E-07" iyz="-2.5035E-09" izz="1.6137E-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/dh116s_left/finger13_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/dh116s_left/finger13_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="L_hand_finger13" type="revolute">
+    <origin xyz="0 0 0.040273" rpy="0 0 0" />
+    <parent link="L_hand_finger12_link" />
+    <child link="L_hand_finger13_link" />
+    <axis xyz="-1 0 0" />
+    <limit lower="0" upper="1.13" effort="0" velocity="0" />
+    <mimic joint="L_hand_finger12" multiplier="0.929" offset="-0.015082" />
+  </joint>
+  <link name="L_hand_finger14_link">
+    <inertial>
+      <origin xyz="-3.8304E-06 0.0042573 0.012288" rpy="0 0 0" />
+      <mass value="0.0024051" />
+      <inertia ixx="6.5145E-08" ixy="-3.3333E-10" ixz="-5.3723E-10" iyy="9.9513E-08" iyz="4.5334E-09" izz="5.5445E-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/dh116s_left/finger14_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.2 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/dh116s_left/finger14_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="L_hand_finger14" type="fixed">
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <parent link="L_hand_finger13_link" />
+    <child link="L_hand_finger14_link" />
+    <axis xyz="0 0 0" />
+  </joint>
+  <link name="L_hand_finger21_link">
+    <inertial>
+      <origin xyz="3.7099E-06 -0.00011919 0.014618" rpy="0 0 0" />
+      <mass value="0.003938" />
+      <inertia ixx="3.1596E-07" ixy="-4.1456E-11" ixz="-5.5676E-11" iyy="3.4221E-07" iyz="-2.8999E-08" izz="1.5546E-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/dh116s_left/finger21_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/dh116s_left/finger21_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="L_hand_finger21" type="revolute">
+    <origin xyz="0.026322 -0.0053264 0.083909" rpy="0.015713 0.09766 0.15979" />
+    <parent link="L_hand_base_link" />
+    <child link="L_hand_finger21_link" />
+    <axis xyz="-1 0 0" />
+    <limit lower="0" upper="1.40" effort="0" velocity="0" />
+  </joint>
+  <link name="L_hand_finger22_link">
+    <inertial>
+      <origin xyz="3.4856E-05 -0.0023817 0.010735" rpy="0 0 0" />
+      <mass value="0.0035951" />
+      <inertia ixx="3.7147E-07" ixy="7.6809E-11" ixz="-2.1746E-09" iyy="3.7949E-07" iyz="-1.1538E-08" izz="5.7613E-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/dh116s_left/finger22_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/dh116s_left/finger22_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="L_hand_finger22" type="revolute">
+    <origin xyz="0 0.0030778 0.027857" rpy="-0.11004 0 0" />
+    <parent link="L_hand_finger21_link" />
+    <child link="L_hand_finger22_link" />
+    <axis xyz="-1 0 0" />
+    <limit lower="0" upper="1.75" effort="0" velocity="0" />
+    <mimic joint="L_hand_finger21" multiplier="0.8847" offset="0.038265" />
+  </joint>
+  <link name="L_hand_finger23_link">
+    <inertial>
+      <origin xyz="7.8368E-05 0.0020018 0.019395" rpy="0 0 0" />
+      <mass value="0.0019493" />
+      <inertia ixx="9.2479E-08" ixy="3.0475E-11" ixz="-2.7428E-11" iyy="9.8313E-08" iyz="-1.5567E-08" izz="2.6652E-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/dh116s_left/finger23_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.2 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/dh116s_left/finger23_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="L_hand_finger23" type="fixed">
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <parent link="L_hand_finger22_link" />
+    <child link="L_hand_finger23_link" />
+    <axis xyz="0 0 0" />
+  </joint>
+  <link name="L_hand_finger31_link">
+    <inertial>
+      <origin xyz="2.5591E-06 8.5087E-05 0.016695" rpy="0 0 0" />
+      <mass value="0.0046564" />
+      <inertia ixx="4.6404E-07" ixy="-6.6121E-11" ixz="-4.4012E-11" iyy="4.9011E-07" iyz="-4.5262E-08" izz="1.8452E-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/dh116s_left/finger31_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/dh116s_left/finger31_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="L_hand_finger31" type="revolute">
+    <origin xyz="0.0085306 -0.006534 0.088185" rpy="0.00071294 0.013408 0.053126" />
+    <parent link="L_hand_base_link" />
+    <child link="L_hand_finger31_link" />
+    <axis xyz="-1 0 0" />
+    <limit lower="0" upper="1.40" effort="0" velocity="0" />
+  </joint>
+  <link name="L_hand_finger32_link">
+    <inertial>
+      <origin xyz="5.3761E-07 -1.2538E-05 0.012568" rpy="0 0 0" />
+      <mass value="0.0039652" />
+      <inertia ixx="5.1368E-07" ixy="-4.1127E-10" ixz="-1.5216E-09" iyy="5.0101E-07" iyz="-1.0082E-07" izz="8.7117E-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/dh116s_left/finger32_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/dh116s_left/finger32_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="L_hand_finger32" type="revolute">
+    <origin xyz="0 0.0037175 0.032318" rpy="0 0 0" />
+    <parent link="L_hand_finger31_link" />
+    <child link="L_hand_finger32_link" />
+    <axis xyz="-1 0 0" />
+    <limit lower="0" upper="1.75" effort="0" velocity="0" />
+    <mimic joint="L_hand_finger31" multiplier="0.8485" offset="0.035946" />
+  </joint>
+  <link name="L_hand_finger33_link">
+    <inertial>
+      <origin xyz="-2.1786E-06 0.0059988 0.02098" rpy="0 0 0" />
+      <mass value="0.0022728" />
+      <inertia ixx="1.4797E-07" ixy="1.6047E-11" ixz="-8.1878E-13" iyy="1.4043E-07" iyz="-4.353E-08" izz="4.3712E-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/dh116s_left/finger33_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.2 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/dh116s_left/finger33_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="L_hand_finger33" type="fixed">
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <parent link="L_hand_finger32_link" />
+    <child link="L_hand_finger33_link" />
+    <axis xyz="0 0 0" />
+  </joint>
+  <link name="L_hand_finger41_link">
+    <inertial>
+      <origin xyz="2.0328E-06 -0.00060204 0.014928" rpy="0 0 0" />
+      <mass value="0.0041427" />
+      <inertia ixx="3.621E-07" ixy="-4.6417E-11" ixz="-4.1481E-11" iyy="3.8957E-07" iyz="-3.1589E-08" izz="1.6169E-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/dh116s_left/finger41_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/dh116s_left/finger41_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="L_hand_finger41" type="revolute">
+    <origin xyz="-0.0088876 -0.0072813 0.087396" rpy="0.0030266 -0.061554 -0.049162" />
+    <parent link="L_hand_base_link" />
+    <child link="L_hand_finger41_link" />
+    <axis xyz="-1 0 0" />
+    <limit lower="0" upper="1.40" effort="0" velocity="0" />
+  </joint>
+  <link name="L_hand_finger42_link">
+    <inertial>
+      <origin xyz="2.8428E-05 -0.001525 0.011155" rpy="0 0 0" />
+      <mass value="0.0038285" />
+      <inertia ixx="3.9947E-07" ixy="-3.73E-11" ixz="-2.2809E-09" iyy="4.0449E-07" iyz="-3.5369E-08" izz="6.5075E-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/dh116s_left/finger42_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/dh116s_left/finger42_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="L_hand_finger42" type="revolute">
+    <origin xyz="0 0.0025283 0.02942" rpy="0 0 0" />
+    <parent link="L_hand_finger41_link" />
+    <child link="L_hand_finger42_link" />
+    <axis xyz="-1 0 0" />
+    <limit lower="0" upper="1.75" effort="0" velocity="0" />
+    <mimic joint="L_hand_finger41" multiplier="0.8321" offset="0.043170" />
+  </joint>
+  <link name="L_hand_finger43_link">
+    <inertial>
+      <origin xyz="8.2647E-05 0.0034199 0.020014" rpy="0 0 0" />
+      <mass value="0.0019493" />
+      <inertia ixx="9.2476E-08" ixy="4.4007E-11" ixz="-6.2162E-11" iyy="9.5853E-08" iyz="-2.0306E-08" izz="2.9109E-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/dh116s_left/finger43_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.2 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/dh116s_left/finger43_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="L_hand_finger43" type="fixed">
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <parent link="L_hand_finger42_link" />
+    <child link="L_hand_finger43_link" />
+    <axis xyz="0 0 0" />
+  </joint>
+  <link name="L_hand_finger51_link">
+    <inertial>
+      <origin xyz="0.0005971 -0.0018425 0.013171" rpy="0 0 0" />
+      <mass value="0.0034504" />
+      <inertia ixx="2.3783E-07" ixy="-2.64E-10" ixz="-3.398E-09" iyy="2.6908E-07" iyz="-7.554E-09" izz="1.3534E-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/dh116s_left/finger51_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/dh116s_left/finger51_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="L_hand_finger51" type="revolute">
+    <origin xyz="-0.026448 -0.0055489 0.08298" rpy="-0.074855 -0.15057 -0.14704" />
+    <parent link="L_hand_base_link" />
+    <child link="L_hand_finger51_link" />
+    <axis xyz="-1 0 0" />
+    <limit lower="0" upper="1.40" effort="0" velocity="0" />
+  </joint>
+  <link name="L_hand_finger52_link">
+    <inertial>
+      <origin xyz="3.1581E-05 -0.0009964 0.0084913" rpy="0 0 0" />
+      <mass value="0.0034586" />
+      <inertia ixx="2.5318E-07" ixy="-6.386E-11" ixz="-1.0687E-09" iyy="2.5376E-07" iyz="-2.5784E-08" izz="6.4634E-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/dh116s_left/finger52_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/dh116s_left/finger52_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="L_hand_finger52" type="revolute">
+    <origin xyz="0 0 0.025024" rpy="0.097068 0 0" />
+    <parent link="L_hand_finger51_link" />
+    <child link="L_hand_finger52_link" />
+    <axis xyz="-1 0 0" />
+    <limit lower="0" upper="1.75" effort="0" velocity="0" />
+    <mimic joint="L_hand_finger51" multiplier="0.7349" offset="0.035218" />
+  </joint>
+  <link name="L_hand_finger53_link">
+    <inertial>
+      <origin xyz="0.00010532 0.0043692 0.016718" rpy="0 0 0" />
+      <mass value="0.0014962" />
+      <inertia ixx="4.394E-08" ixy="4.4189E-11" ixz="2.3366E-10" iyy="4.5405E-08" iyz="-1.0753E-08" izz="2.1333E-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/dh116s_left/finger53_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.2 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/dh116s_left/finger53_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="L_hand_finger53" type="fixed">
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <parent link="L_hand_finger52_link" />
+    <child link="L_hand_finger53_link" />
+    <axis xyz="0 0 0" />
+  </joint>
+  <link name="R_wrist_adapter_link">
+    <inertial>
+      <origin xyz="0 0.000277027 0" rpy="0 0 0" />
+      <mass value="0.011522" />
+      <inertia ixx="2.162e-6" ixy="0" ixz="0" iyy="5.835e-6" iyz="0" izz="4.122e-6" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/wrist_adapter/adapter.stl" />
+      </geometry>
+      <material name="R_adapter_metal">
+        <color rgba="0.55 0.6 0.65 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/wrist_adapter/adapter.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="R_wrist_adapter_joint" type="fixed">
+    <origin xyz="0 0 -0.0475" rpy="-1.5707963267948966 0 0" />
+    <parent link="R_wrist_roll_link" />
+    <child link="R_wrist_adapter_link" />
+  </joint>
+  <joint name="R_hand_mount_joint" type="fixed">
+    <origin xyz="0 0.0025 0" rpy="-1.5707963267948966 0 0" />
+    <parent link="R_wrist_adapter_link" />
+    <child link="R_hand_base_link" />
+  </joint>
+  <link name="R_hand_base_link">
+    <inertial>
+      <origin xyz="0.00044529 0.0074122 0.047285" rpy="0 0 0" />
+      <mass value="0.10795" />
+      <inertia ixx="4.6381E-05" ixy="2.7508E-08" ixz="1.863E-07" iyy="6.7147E-05" iyz="-1.5554E-06" izz="3.0034E-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/dh116s_right/base_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/dh116s_right/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="R_hand_finger11_link">
+    <inertial>
+      <origin xyz="-0.0014872 -0.0084274 0.00095867" rpy="0 0 0" />
+      <mass value="0.0027298" />
+      <inertia ixx="3.2865E-07" ixy="-7.416E-09" ixz="1.1689E-08" iyy="3.5725E-07" iyz="3.5012E-08" izz="1.0938E-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/dh116s_right/finger11_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/dh116s_right/finger11_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="R_hand_finger11" type="revolute">
+    <origin xyz="0.019011 -0.007805 0.03432" rpy="0 -3.0438E-05 1.5708" />
+    <parent link="R_hand_base_link" />
+    <child link="R_hand_finger11_link" />
+    <axis xyz="0 0 -1" />
+    <limit lower="0" upper="1.75" effort="0" velocity="0" />
+  </joint>
+  <link name="R_hand_finger12_link">
+    <inertial>
+      <origin xyz="0.021017 0.028207 -0.020207" rpy="0 0 0" />
+      <mass value="0.15691" />
+      <inertia ixx="0.00031329" ixy="-5.4214E-05" ixz="-3.0162E-06" iyy="0.00014267" iyz="-3.8971E-05" izz="0.00022524" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/dh116s_right/finger12_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/dh116s_right/finger12_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="R_hand_finger12" type="revolute">
+    <origin xyz="-0.0024172 -0.015 0.0067143" rpy="1.1997 -0.2618 0" />
+    <parent link="R_hand_finger11_link" />
+    <child link="R_hand_finger12_link" />
+    <axis xyz="-1 0 0" />
+    <limit lower="0" upper="1.40" effort="0" velocity="0" />
+  </joint>
+  <link name="R_hand_finger13_link">
+    <inertial>
+      <origin xyz="2.0803E-05 -0.0010263 0.0087716" rpy="0 0 0" />
+      <mass value="0.0051235" />
+      <inertia ixx="2.4095E-07" ixy="-4.7783E-10" ixz="-9.7696E-10" iyy="3.0808E-07" iyz="-2.5033E-09" izz="1.6137E-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/dh116s_right/finger13_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/dh116s_right/finger13_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="R_hand_finger13" type="revolute">
+    <origin xyz="0 0 0.040273" rpy="0 0 0" />
+    <parent link="R_hand_finger12_link" />
+    <child link="R_hand_finger13_link" />
+    <axis xyz="-1 0 0" />
+    <limit lower="0" upper="1.13" effort="0" velocity="0" />
+    <mimic joint="R_hand_finger12" multiplier="0.929" offset="-0.015082" />
+  </joint>
+  <link name="R_hand_finger14_link">
+    <inertial>
+      <origin xyz="-3.9568E-06 0.0042569 0.012288" rpy="0 0 0" />
+      <mass value="0.0024048" />
+      <inertia ixx="6.5133E-08" ixy="-3.3089E-10" ixz="-5.4015E-10" iyy="9.9517E-08" iyz="4.5348E-09" izz="5.5452E-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/dh116s_right/finger14_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.2 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/dh116s_right/finger14_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="R_hand_finger14" type="fixed">
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <parent link="R_hand_finger13_link" />
+    <child link="R_hand_finger14_link" />
+    <axis xyz="0 0 0" />
+  </joint>
+  <link name="R_hand_finger21_link">
+    <inertial>
+      <origin xyz="-3.1071E-06 -0.00017638 0.014617" rpy="0 0 0" />
+      <mass value="0.0039377" />
+      <inertia ixx="3.1595E-07" ixy="-3.4302E-11" ixz="6.472E-11" iyy="3.4097E-07" iyz="3.2752E-08" izz="1.5671E-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/dh116s_right/finger21_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/dh116s_right/finger21_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="R_hand_finger21" type="revolute">
+    <origin xyz="0.026269 0.0052799 0.083877" rpy="-0.018831 0.11816 -0.15867" />
+    <parent link="R_hand_base_link" />
+    <child link="R_hand_finger21_link" />
+    <axis xyz="1 0 0" />
+    <limit lower="0" upper="1.40" effort="0" velocity="0" />
+  </joint>
+  <link name="R_hand_finger22_link">
+    <inertial>
+      <origin xyz="-3.4858E-05 0.00071691 0.010973" rpy="0 0 0" />
+      <mass value="0.0035951" />
+      <inertia ixx="3.7147E-07" ixy="-2.5545E-10" ixz="2.1606E-09" iyy="3.6852E-07" iyz="5.9509E-08" izz="6.8574E-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/dh116s_right/finger22_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/dh116s_right/finger22_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="R_hand_finger22" type="revolute">
+    <origin xyz="0 -0.0036408 0.027789" rpy="0 0 0" />
+    <parent link="R_hand_finger21_link" />
+    <child link="R_hand_finger22_link" />
+    <axis xyz="1 0 0" />
+    <limit lower="0" upper="1.75" effort="0" velocity="0" />
+    <mimic joint="R_hand_finger21" multiplier="0.8847" offset="0.038265" />
+  </joint>
+  <link name="R_hand_finger23_link">
+    <inertial>
+      <origin xyz="-7.8448E-05 -0.004936 0.018863" rpy="0 0 0" />
+      <mass value="0.0019493" />
+      <inertia ixx="9.2478E-08" ixy="2.6283E-11" ixz="3.1426E-11" iyy="9.1954E-08" iyz="2.5642E-08" izz="3.301E-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/dh116s_right/finger23_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.2 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/dh116s_right/finger23_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="R_hand_finger23" type="fixed">
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <parent link="R_hand_finger22_link" />
+    <child link="R_hand_finger23_link" />
+    <axis xyz="0 0 0" />
+  </joint>
+  <link name="R_hand_finger31_link">
+    <inertial>
+      <origin xyz="-2.463E-06 0.0016883 0.016609" rpy="0 0 0" />
+      <mass value="0.0046564" />
+      <inertia ixx="4.6403E-07" ixy="-6.2008E-11" ixz="5.3483E-11" iyy="4.9622E-07" iyz="1.1987E-08" izz="1.7841E-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/dh116s_right/finger31_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/dh116s_right/finger31_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="R_hand_finger31" type="revolute">
+    <origin xyz="0.008744 0.006507 0.088166" rpy="0.10576 0.052052 -0.049525" />
+    <parent link="R_hand_base_link" />
+    <child link="R_hand_finger31_link" />
+    <axis xyz="1 0 0" />
+    <limit lower="0" upper="1.40" effort="0" velocity="0" />
+  </joint>
+  <link name="R_hand_finger32_link">
+    <inertial>
+      <origin xyz="-4.2116E-07 0.0013472 0.012495" rpy="0 0 0" />
+      <mass value="0.0039648" />
+      <inertia ixx="5.136E-07" ixy="-2.467E-10" ixz="1.5491E-09" iyy="5.1755E-07" iyz="5.4832E-08" izz="7.0491E-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/dh116s_right/finger32_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/dh116s_right/finger32_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="R_hand_finger32" type="revolute">
+    <origin xyz="0 -0.00026526 0.03253" rpy="0 0 0" />
+    <parent link="R_hand_finger31_link" />
+    <child link="R_hand_finger32_link" />
+    <axis xyz="1 0 0" />
+    <limit lower="0" upper="1.75" effort="0" velocity="0" />
+    <mimic joint="R_hand_finger31" multiplier="0.8485" offset="0.035946" />
+  </joint>
+  <link name="R_hand_finger33_link">
+    <inertial>
+      <origin xyz="2.3154E-06 -0.0037373 0.021499" rpy="0 0 0" />
+      <mass value="0.0022727" />
+      <inertia ixx="1.4796E-07" ixy="1.5864E-11" ixz="-3.152E-13" iyy="1.4852E-07" iyz="3.2337E-08" izz="3.561E-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/dh116s_right/finger33_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.2 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/dh116s_right/finger33_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="R_hand_finger33" type="fixed">
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <parent link="R_hand_finger32_link" />
+    <child link="R_hand_finger33_link" />
+    <axis xyz="0 0 0" />
+  </joint>
+  <link name="R_hand_finger41_link">
+    <inertial>
+      <origin xyz="-2.0192E-06 0.0018776 0.014821" rpy="0 0 0" />
+      <mass value="0.0041427" />
+      <inertia ixx="3.6211E-07" ixy="-4.5157E-11" ixz="4.6434E-11" iyy="3.9328E-07" iyz="1.1678E-08" izz="1.5797E-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/dh116s_right/finger41_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/dh116s_right/finger41_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="R_hand_finger41" type="revolute">
+    <origin xyz="-0.0088463 0.0073041 0.087413" rpy="0.082606 -0.034779 0.050937" />
+    <parent link="R_hand_base_link" />
+    <child link="R_hand_finger41_link" />
+    <axis xyz="1 0 0" />
+    <limit lower="0" upper="1.40" effort="0" velocity="0" />
+  </joint>
+  <link name="R_hand_finger42_link">
+    <inertial>
+      <origin xyz="-2.8427E-05 0.0015404 0.011153" rpy="0 0 0" />
+      <mass value="0.0038285" />
+      <inertia ixx="3.9947E-07" ixy="-3.4225E-11" ixz="2.2812E-09" iyy="4.0458E-07" iyz="3.4902E-08" izz="6.4978E-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/dh116s_right/finger42_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/dh116s_right/finger42_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="R_hand_finger42" type="revolute">
+    <origin xyz="0 0 0.029529" rpy="-0.084349 0 0" />
+    <parent link="R_hand_finger41_link" />
+    <child link="R_hand_finger42_link" />
+    <axis xyz="1 0 0" />
+    <limit lower="0" upper="1.75" effort="0" velocity="0" />
+    <mimic joint="R_hand_finger41" multiplier="0.8321" offset="0.043170" />
+  </joint>
+  <link name="R_hand_finger43_link">
+    <inertial>
+      <origin xyz="-8.2684E-05 -0.0033924 0.020019" rpy="0 0 0" />
+      <mass value="0.0019493" />
+      <inertia ixx="9.2478E-08" ixy="4.3975E-11" ixz="6.2557E-11" iyy="9.5911E-08" iyz="2.0215E-08" izz="2.9054E-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/dh116s_right/finger43_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.2 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/dh116s_right/finger43_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="R_hand_finger43" type="fixed">
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <parent link="R_hand_finger42_link" />
+    <child link="R_hand_finger43_link" />
+    <axis xyz="0 0 0" />
+  </joint>
+  <link name="R_hand_finger51_link">
+    <inertial>
+      <origin xyz="-2.2824E-06 0.0018149 0.013139" rpy="0 0 0" />
+      <mass value="0.0034504" />
+      <inertia ixx="2.3794E-07" ixy="-2.6265E-12" ixz="8.6014E-11" iyy="2.6911E-07" iyz="7.2418E-09" izz="1.3519E-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/dh116s_right/finger51_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/dh116s_right/finger51_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="R_hand_finger51" type="revolute">
+    <origin xyz="-0.026313 0.0056254 0.083042" rpy="0.076915 -0.11667 0.14928" />
+    <parent link="R_hand_base_link" />
+    <child link="R_hand_finger51_link" />
+    <axis xyz="1 0 0" />
+    <limit lower="0" upper="1.40" effort="0" velocity="0" />
+  </joint>
+  <link name="R_hand_finger52_link">
+    <inertial>
+      <origin xyz="-3.1534E-05 0.001792 0.0083594" rpy="0 0 0" />
+      <mass value="0.0034587" />
+      <inertia ixx="2.5319E-07" ixy="3.7687E-11" ixz="1.0696E-09" iyy="2.5692E-07" iyz="7.5776E-09" izz="6.1477E-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/dh116s_right/finger52_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/dh116s_right/finger52_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="R_hand_finger52" type="revolute">
+    <origin xyz="0 0 0.025024" rpy="0 0 0" />
+    <parent link="R_hand_finger51_link" />
+    <child link="R_hand_finger52_link" />
+    <axis xyz="1 0 0" />
+    <limit lower="0" upper="1.75" effort="0" velocity="0" />
+    <mimic joint="R_hand_finger51" multiplier="0.7349" offset="0.035218" />
+  </joint>
+  <link name="R_hand_finger53_link">
+    <inertial>
+      <origin xyz="-0.0001026 -0.0027756 0.017057" rpy="0 0 0" />
+      <mass value="0.0014968" />
+      <inertia ixx="4.3984E-08" ixy="2.7281E-11" ixz="-2.4817E-10" iyy="4.7233E-08" iyz="8.3311E-09" izz="1.9545E-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/dh116s_right/finger53_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.2 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/dh116s_right/finger53_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="R_hand_finger53" type="fixed">
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <parent link="R_hand_finger52_link" />
+    <child link="R_hand_finger53_link" />
+    <axis xyz="0 0 0" />
+  </joint>
+</robot>

@@ -1,0 +1,64 @@
+# ---- macOS ----
+.DS_Store
+._*
+.AppleDouble
+.Spotlight-V100
+.Trashes
+Icon?
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# ---- 编辑器 / IDE ----
+.vscode/
+.idea/
+*.swp
+*~
+*.sublime-workspace
+
+# ---- 临时 / 备份 / 日志 ----
+*.log
+*.tmp
+*.bak
+*.orig
+*.rej
+
+# ---- 仿真缓存 ----
+*.blend1
+mujoco/*_log.txt
+training/
+
+# ---- 本机查看入口，不随客户版本交付 ----
+/查看带手MuJoCo.command
+/查看无手MuJoCo.command
+/打开原始USD.command
+
+# 展示图和整机生成所需的装配源文件随包发布。
+/docs/*
+!/docs/1、URDF-C1.png
+!/docs/2、Mujoco-C1.png
+!/docs/3、USD-C1.png
+!/docs/4、C1左脚_胶囊碰撞_示意图.png
+!/docs/source/
+/docs/source/*
+!/docs/source/body.urdf.xml
+!/docs/source/left_hand.urdf.xml
+!/docs/source/right_hand.urdf.xml
+!/docs/source/dummy_hands.urdf.xml
+
+# 发布模型重建和查看入口，其余维护脚本留在本地。
+/script/*
+!/script/build_models.py
+!/script/package_manifest.py
+!/script/view_mujoco.py
+# 由 URDF 重建 USD 的转换链路，随包发布
+!/script/urdf2usd.py
+!/script/model_inertials.py
+!/script/foot_collisions.py
+!/script/augment_sensors.py

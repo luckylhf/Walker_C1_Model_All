@@ -1,0 +1,129 @@
+{
+  "joint_defaults": {
+    "damping": 2.0,
+    "armature": 0.01
+  },
+  "equality_defaults": {
+    "solref": "0.004 1",
+    "solimp": "0.9 0.99 0.001 0.5 2"
+  },
+  "position": {
+    "finger11": {
+      "kp": 50.0,
+      "kv": 2.0,
+      "ctrlrange": [
+        0.0,
+        1.75
+      ]
+    },
+    "finger12": {
+      "kp": 50.0,
+      "kv": 2.0,
+      "ctrlrange": [
+        0.0,
+        1.4
+      ]
+    },
+    "finger21": {
+      "kp": 50.0,
+      "kv": 2.0,
+      "ctrlrange": [
+        0.0,
+        1.4
+      ]
+    },
+    "finger31": {
+      "kp": 50.0,
+      "kv": 2.0,
+      "ctrlrange": [
+        0.0,
+        1.4
+      ]
+    },
+    "finger41": {
+      "kp": 50.0,
+      "kv": 2.0,
+      "ctrlrange": [
+        0.0,
+        1.4
+      ]
+    },
+    "finger51": {
+      "kp": 50.0,
+      "kv": 2.0,
+      "ctrlrange": [
+        0.0,
+        1.4
+      ]
+    }
+  },
+  "couplings": {
+    "finger13": {
+      "driver": "finger12",
+      "polycoef": [
+        -0.015082,
+        0.929,
+        -0.045837,
+        0.0,
+        0.0
+      ]
+    },
+    "finger22": {
+      "driver": "finger21",
+      "polycoef": [
+        0.038265,
+        0.8847,
+        0.383882,
+        0.0,
+        0.0
+      ]
+    },
+    "finger32": {
+      "driver": "finger31",
+      "polycoef": [
+        0.035946,
+        0.8485,
+        0.435448,
+        0.0,
+        0.0
+      ]
+    },
+    "finger42": {
+      "driver": "finger41",
+      "polycoef": [
+        0.04317,
+        0.8321,
+        0.452637,
+        0.0,
+        0.0
+      ]
+    },
+    "finger52": {
+      "driver": "finger51",
+      "polycoef": [
+        0.035218,
+        0.7349,
+        0.429718,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "contact_links": [
+    "finger13_link",
+    "finger14_link",
+    "finger22_link",
+    "finger23_link",
+    "finger32_link",
+    "finger33_link",
+    "finger42_link",
+    "finger43_link",
+    "finger52_link",
+    "finger53_link"
+  ],
+  "vendor_mjcf_sha256": {
+    "L": "30e0aaf2aa92ac13945176aac2c43968b0adc524914fb5c0e217e835ca2c608b",
+    "R": "1b8241fcafb611ef492c4d1fa5c8fa75cbec75cb62f5067bdf758b4dad02a8a7"
+  },
+  "assembly_urdf_sha256": "b6232c155e2bfcf432b6c77833c02db183f4554a76750d934c3a6c6e3518716f"
+}
